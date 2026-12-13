@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แดชบอร์ด สมศ. รอบที่ 5 | โรงเรียนบ้านบัวขุนจง (กรป.กลางอุปถัมภ์)</title>
+    
+    <!-- Google Fonts: Prompt (Headings) & Sarabun (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#090e1a',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .sidebar-link.active {
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.2) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border-left: 4px solid #38bdf8;
+            color: #ffffff;
+        }
+        .sidebar-link {
+            border-left: 4px solid transparent;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-navy-900">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity" onclick="toggleMobileSidebar()"></div>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-navy-900 text-slate-300 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl">
+            <!-- Brand Header -->
+            <div class="p-6 border-b border-slate-800/80 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-500 flex items-center justify-center text-white shadow-lg shadow-sky-500/20 shrink-0">
+                        <i class="fa-solid fa-school text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-sm leading-tight font-heading">สมศ. รอบที่ 5</h1>
+                        <p class="text-xs text-sky-300 mt-0.5 leading-tight">รร.บ้านบัวขุนจง<br>(กรป.กลางอุปถัมภ์)</p>
+                    </div>
+                </div>
+                <button onclick="toggleMobileSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2 font-heading">เมนูหลัก</p>
+                
+                <button onclick="switchView('overview')" id="nav-overview" class="sidebar-link active w-full flex items-center gap-3 px-3 py-3 rounded-r-xl text-sm font-medium transition-all hover:bg-slate-800/60 hover:text-white text-left">
+                    <i class="fa-solid fa-chart-pie w-5 text-center text-sky-400"></i>
+                    <span>หน้าหลัก (ภาพรวมและกราฟ)</span>
+                </button>
+
+                <button onclick="switchView('matrix')" id="nav-matrix" class="sidebar-link w-full flex items-center gap-3 px-3 py-3 rounded-r-xl text-sm font-medium transition-all hover:bg-slate-800/60 hover:text-white text-left">
+                    <i class="fa-solid fa-table-cells w-5 text-center text-emerald-400"></i>
+                    <span>ตารางตรวจสอบ 3 ปีย้อนหลัง</span>
+                </button>
+
+                <p class="px-3 pt-5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2 font-heading">มาตรฐานการประเมิน (16 ตัวชี้วัด)</p>
+
+                <button onclick="switchView('std1')" id="nav-std1" class="sidebar-link w-full flex items-center justify-between px-3 py-3 rounded-r-xl text-sm font-medium transition-all hover:bg-slate-800/60 hover:text-white text-left">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-graduation-cap w-5 text-center text-sky-400"></i>
+                        <span>มาตรฐานที่ 1</span>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-sky-300 px-2 py-0.5 rounded-full">3 ตัวชี้วัด</span>
+                </button>
+
+                <button onclick="switchView('std2')" id="nav-std2" class="sidebar-link w-full flex items-center justify-between px-3 py-3 rounded-r-xl text-sm font-medium transition-all hover:bg-slate-800/60 hover:text-white text-left">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-building-shield w-5 text-center text-emerald-400"></i>
+                        <span>มาตรฐานที่ 2</span>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-emerald-300 px-2 py-0.5 rounded-full">10 ตัวชี้วัด</span>
+                </button>
+
+                <button onclick="switchView('std3')" id="nav-std3" class="sidebar-link w-full flex items-center justify-between px-3 py-3 rounded-r-xl text-sm font-medium transition-all hover:bg-slate-800/60 hover:text-white text-left">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-chalkboard-user w-5 text-center text-indigo-400"></i>
+                        <span>มาตรฐานที่ 3</span>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-indigo-300 px-2 py-0.5 rounded-full">3 ตัวชี้วัด</span>
+                </button>
+            </nav>
+
+            <!-- Google Drive Direct Link Card -->
+            <div class="p-4 border-t border-slate-800/80">
+                <a href="https://drive.google.com/drive/folders/1lz7Id9szEzNVeRdk8tbUNtIwgqmiVZFo?usp=share_link" target="_blank" rel="noopener noreferrer" 
+                   class="flex items-center justify-center gap-2.5 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white font-medium text-sm shadow-lg shadow-sky-900/40 transition-all transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-google-drive text-lg"></i>
+                    <span>เปิดโฟลเดอร์ Google Drive</span>
+                </a>
+                <p class="text-[11px] text-center text-slate-500 mt-2.5">ระดับประถมศึกษา • ปี 2566–2568</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Header Bar -->
+            <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                        <div>
+                            <h2 id="page-title" class="text-lg sm:text-xl font-bold text-navy-900 font-heading">ภาพรวมการประเมินคุณภาพภายนอก</h2>
+                            <p id="page-subtitle" class="text-xs sm:text-sm text-slate-500">โรงเรียนบ้านบัวขุนจง (กรป.กลางอุปถัมภ์) • ระดับประถมศึกษา (3 ปีย้อนหลัง: 2566 - 2568)</p>
+                        </div>
+                    </div>
+
+                    <!-- Global Actions -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button onclick="exportCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs sm:text-sm font-semibold transition-colors">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <span class="hidden sm:inline">ส่งออก CSV</span>
+                        </button>
+                        <button onclick="openConfirmReset()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors" title="รีเซ็ตข้อมูลตัวอย่าง">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span class="hidden sm:inline">รีเซ็ตข้อมูล</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Bar (Shown on Standards & Matrix views) -->
+                <div id="filter-bar" class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                    <div class="relative flex-1 max-w-md">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-input" oninput="handleFilterChange()" placeholder="ค้นหารหัสตัวชี้วัด ชื่อตัวชี้วัด หรือเอกสารย่อย..." 
+                               class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-medium text-slate-500 whitespace-nowrap">สถานะ 3 ปี:</span>
+                        <select id="status-filter" onchange="handleFilterChange()" class="text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="all">ทั้งหมด (ทุกสถานะ)</option>
+                            <option value="complete">ครบถ้วนทั้ง 3 ปี (100%)</option>
+                            <option value="incomplete">ยังไม่ครบทั้ง 3 ปี</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Dynamic Content -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+                <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+                <section id="view-overview" class="space-y-6">
+                    <!-- KPI Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                        <!-- KPI 1 -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                            <div class="absolute right-0 top-0 w-24 h-24 bg-sky-50 rounded-bl-full -mr-4 -mt-4"></div>
+                            <div class="relative flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">ความครบถ้วนเอกสารรวม 3 ปี</p>
+                                    <h3 id="kpi-completeness" class="text-3xl font-bold text-navy-900 mt-2 font-heading">0%</h3>
+                                    <p class="text-xs text-sky-600 mt-1.5 font-medium"><i class="fa-solid fa-layer-group mr-1"></i>ปีการศึกษา 2566 – 2568</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-chart-simple"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 2 -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                            <div class="absolute right-0 top-0 w-24 h-24 bg-emerald-50 rounded-bl-full -mr-4 -mt-4"></div>
+                            <div class="relative flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">ตัวชี้วัดที่ครบทั้ง 3 ปี</p>
+                                    <h3 id="kpi-ready-indicators" class="text-3xl font-bold text-navy-900 mt-2 font-heading">0 / 16</h3>
+                                    <p class="text-xs text-emerald-600 mt-1.5 font-medium"><i class="fa-solid fa-circle-check mr-1"></i>เอกสารครบ 100% ทุกปี</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-clipboard-check"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 3 -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                            <div class="absolute right-0 top-0 w-24 h-24 bg-indigo-50 rounded-bl-full -mr-4 -mt-4"></div>
+                            <div class="relative flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">คะแนนประเมินเฉลี่ยปี 2568</p>
+                                    <h3 id="kpi-avg-score" class="text-3xl font-bold text-navy-900 mt-2 font-heading">0.00 <span class="text-sm font-normal text-slate-400">/ 5.00</span></h3>
+                                    <p id="kpi-score-level" class="text-xs text-indigo-600 mt-1.5 font-medium"><i class="fa-solid fa-star mr-1"></i>ระดับดีเลิศ</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KPI 4 -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                            <div class="absolute right-0 top-0 w-24 h-24 bg-amber-50 rounded-bl-full -mr-4 -mt-4"></div>
+                            <div class="relative flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">รายการเอกสารที่ครบถ้วนแล้ว</p>
+                                    <h3 id="kpi-uploaded-docs" class="text-3xl font-bold text-navy-900 mt-2 font-heading">0</h3>
+                                    <p id="kpi-total-docs" class="text-xs text-slate-500 mt-1.5 font-medium">จากทั้งหมด 0 รายการ (3 ปี)</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row 1: Grouped Bar & Trend Line -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Chart 1: Grouped Bar Chart -->
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <h3 class="text-base font-bold text-navy-900 font-heading">เปรียบเทียบรายมาตรฐาน (3 ปีย้อนหลัง)</h3>
+                                    <p class="text-xs text-slate-500">ปีการศึกษา 2566, 2567 และ 2568 แยกตามมาตรฐานที่ 1–3</p>
+                                </div>
+                                <!-- Mode Toggle -->
+                                <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                                    <button id="btn-mode-pct" onclick="setBarChartMode('pct')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-navy-900 shadow-sm transition-all">
+                                        ความครบถ้วน (%)
+                                    </button>
+                                    <button id="btn-mode-score" onclick="setBarChartMode('score')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-navy-900 transition-all">
+                                        คะแนน (1-5)
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="relative h-72 w-full">
+                                <canvas id="groupedBarChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Line Chart (Trend) -->
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col">
+                            <div class="mb-4">
+                                <h3 class="text-base font-bold text-navy-900 font-heading">แนวโน้มพัฒนาการ 3 ปีย้อนหลัง</h3>
+                                <p class="text-xs text-slate-500">เปรียบเทียบความก้าวหน้าความครบถ้วนของเอกสาร (%) ปี 2566 → 2567 → 2568</p>
+                            </div>
+                            <div class="relative h-72 w-full">
+                                <canvas id="trendLineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row 2: Horizontal Bar Chart (All 16 Indicators) -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-navy-900 font-heading">ความพร้อมเอกสารทั้ง 16 ตัวชี้วัด (เฉลี่ยรวม 3 ปี)</h3>
+                                <p class="text-xs text-slate-500">คลิกที่แท่งกราฟหรือไปที่แท็บมาตรฐานเพื่อแก้ไขเอกสารรายปี</p>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs font-medium">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> ≥ 80% (พร้อมมาก)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400"></span> 50–79% (กำลังดำเนินการ)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> &lt; 50% (ต้องเร่งรัด)</span>
+                            </div>
+                        </div>
+                        <div class="relative h-[460px] w-full">
+                            <canvas id="horizontalBarChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 2: STANDARDS (1, 2, 3) ==================== -->
+                <section id="view-standards" class="hidden space-y-5">
+                    <!-- Standard Header Banner -->
+                    <div id="standard-banner" class="bg-gradient-to-r from-navy-900 via-navy-800 to-sky-900 rounded-2xl p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span id="std-badge" class="inline-block px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-semibold mb-2">มาตรฐานที่ 1</span>
+                            <h3 id="std-title" class="text-xl font-bold font-heading">ผลลัพธ์ของการเรียนรู้</h3>
+                            <p id="std-desc" class="text-sm text-slate-300 mt-1">คลิกที่การ์ดตัวชี้วัดเพื่อจัดการเอกสาร 3 ปีย้อนหลัง แนบลิงก์ Google Drive และปรับคะแนนประเมิน</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/10 shrink-0">
+                            <div class="text-center px-2">
+                                <p class="text-[11px] text-sky-200">ความครบถ้วนรวม</p>
+                                <p id="std-stat-pct" class="text-2xl font-bold font-heading">0%</p>
+                            </div>
+                            <div class="w-px h-8 bg-white/20"></div>
+                            <div class="text-center px-2">
+                                <p class="text-[11px] text-emerald-200">คะแนนเฉลี่ย 2568</p>
+                                <p id="std-stat-score" class="text-2xl font-bold font-heading">0.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indicator Cards Grid -->
+                    <div id="indicators-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                        <!-- Dynamically rendered -->
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 3: MATRIX VIEW ==================== -->
+                <section id="view-matrix" class="hidden">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-base font-bold text-navy-900 font-heading">ตารางตรวจสอบเอกสาร 3 ปีย้อนหลังทั้งหมด (Matrix View)</h3>
+                                <p class="text-xs text-slate-500">สรุปสถานะเอกสารและคะแนนประเมินครบทั้ง 16 ตัวชี้วัด คลิกแถวใดก็ได้เพื่อจัดการรายละเอียด</p>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                                        <th class="py-3.5 px-4 w-20">รหัส</th>
+                                        <th class="py-3.5 px-4 min-w-[260px]">ชื่อตัวชี้วัด</th>
+                                        <th class="py-3.5 px-3 text-center w-32">ปี 2566</th>
+                                        <th class="py-3.5 px-3 text-center w-32">ปี 2567</th>
+                                        <th class="py-3.5 px-3 text-center w-32">ปี 2568</th>
+                                        <th class="py-3.5 px-3 text-center w-28">รวม 3 ปี</th>
+                                        <th class="py-3.5 px-4 text-right w-28">จัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="matrix-tbody" class="divide-y divide-slate-100 text-sm">
+                                    <!-- Dynamically rendered -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: INDICATOR DETAIL (3-YEAR MANAGER) ==================== -->
+    <div id="indicator-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeIndicatorModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-2 sm:p-4">
+            <div class="relative w-full max-w-5xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+                
+                <!-- Modal Header -->
+                <div class="bg-navy-900 text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-4 shrink-0">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="modal-ind-code" class="px-2.5 py-0.5 rounded-md bg-sky-500 text-white text-xs font-bold font-heading">1.1</span>
+                            <span id="modal-std-name" class="text-xs text-sky-300">มาตรฐานที่ 1 ผลลัพธ์ของการเรียนรู้</span>
+                        </div>
+                        <h3 id="modal-ind-title" class="text-base sm:text-lg font-bold font-heading leading-snug">ชื่อตัวชี้วัด</h3>
+                    </div>
+                    <button onclick="closeIndicatorModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Scrollable) -->
+                <div class="p-4 sm:p-6 overflow-y-auto space-y-6 flex-1">
+                    
+                    <!-- 3-Year Score Editor -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="text-sm font-bold text-navy-900 font-heading"><i class="fa-solid fa-star text-amber-500 mr-1.5"></i>คะแนนผลการประเมินรายปี (เต็ม 5.00)</h4>
+                            <span class="text-xs text-slate-500">ปรับคะแนนแล้วระบบจะบันทึกและอัปเดตกราฟทันที</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+                                <label class="text-xs font-semibold text-slate-600">ปีการศึกษา 2566</label>
+                                <input type="number" id="score-2566" min="1" max="5" step="0.1" onchange="updateIndicatorScore('2566', this.value)"
+                                       class="w-20 text-right font-bold text-navy-900 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+                                <label class="text-xs font-semibold text-slate-600">ปีการศึกษา 2567</label>
+                                <input type="number" id="score-2567" min="1" max="5" step="0.1" onchange="updateIndicatorScore('2567', this.value)"
+                                       class="w-20 text-right font-bold text-navy-900 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+                                <label class="text-xs font-semibold text-emerald-700">ปีการศึกษา 2568 (ล่าสุด)</label>
+                                <input type="number" id="score-2568" min="1" max="5" step="0.1" onchange="updateIndicatorScore('2568', this.value)"
+                                       class="w-20 text-right font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 rounded-lg px-2 py-1 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Evidence Table (3 Years Comparison) -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="text-sm font-bold text-navy-900 font-heading"><i class="fa-solid fa-folder-tree text-sky-600 mr-1.5"></i>รายการเอกสารหลักฐานย่อย (เทียบ 3 ปีการศึกษา)</h4>
+                            <span id="modal-doc-summary" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200"></span>
+                        </div>
+
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-700">
+                                        <th class="py-3 px-3 min-w-[220px]">รายการเอกสารหลักฐาน</th>
+                                        <th class="py-3 px-3 text-center min-w-[180px] border-l border-slate-200">ปีการศึกษา 2566</th>
+                                        <th class="py-3 px-3 text-center min-w-[180px] border-l border-slate-200">ปีการศึกษา 2567</th>
+                                        <th class="py-3 px-3 text-center min-w-[180px] border-l border-slate-200 bg-sky-50/70">ปีการศึกษา 2568</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modal-evidence-tbody" class="divide-y divide-slate-200 text-xs">
+                                    <!-- Dynamically rendered -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Add New Sub-Evidence Form -->
+                    <div class="bg-sky-50/60 rounded-xl p-4 border border-sky-200/80">
+                        <h4 class="text-xs font-bold text-navy-900 mb-2 font-heading"><i class="fa-solid fa-plus-circle text-sky-600 mr-1"></i>เพิ่มรายการเอกสารย่อยใหม่</h4>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="new-evidence-name" placeholder="ระบุชื่อเอกสารหลักฐานใหม่ เช่น รายงานผลการดำเนินงานเพิ่มเติม..." 
+                                   class="flex-1 text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <button onclick="addNewEvidence()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition-colors shrink-0">
+                                <i class="fa-solid fa-plus mr-1"></i>เพิ่มรายการ
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="bg-slate-50 px-5 sm:px-6 py-3.5 border-t border-slate-200 flex items-center justify-between shrink-0">
+                    <span class="text-xs text-emerald-600 font-medium"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>บันทึกอัตโนมัติลงเบราว์เซอร์แล้ว</span>
+                    <button onclick="closeIndicatorModal()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition-colors">
+                        เสร็จสิ้น
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM RESET ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeConfirmReset()"></div>
+        <div class="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900 font-heading">ยืนยันการรีเซ็ตข้อมูล?</h3>
+            <p class="text-sm text-slate-600 mt-2">การดำเนินการนี้จะล้างข้อมูลที่คุณแก้ไขไว้ทั้งหมด และกู้คืนข้อมูลตัวอย่างเริ่มต้นของโรงเรียนบ้านบัวขุนจงกลับมา</p>
+            <div class="flex items-center justify-end gap-3 mt-6">
+                <button onclick="closeConfirmReset()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">ยกเลิก</button>
+                <button onclick="confirmResetData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-colors">รีเซ็ตข้อมูล</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        const STORAGE_KEY = 'somsak_round5_buakhunjong_v1';
+        const MAIN_DRIVE_URL = 'https://drive.google.com/drive/folders/1lz7Id9szEzNVeRdk8tbUNtIwgqmiVZFo?usp=share_link';
+        const YEARS = ['2566', '2567', '2568'];
+
+        // Standard Metadata
+        const STANDARDS_META = {
+            1: { title: 'มาตรฐานที่ 1 ผลลัพธ์ของการเรียนรู้', short: 'มาตรฐานที่ 1', color: '#0284c7' },
+            2: { title: 'มาตรฐานที่ 2 การพัฒนาคุณภาพการบริหารจัดการศึกษา', short: 'มาตรฐานที่ 2', color: '#10b981' },
+            3: { title: 'มาตรฐานที่ 3 การจัดการเรียนรู้', short: 'มาตรฐานที่ 3', color: '#6366f1' }
+        };
+
+        // Helper to generate realistic initial sub-evidence records
+        function makeEvidence(names, pattern = 'high') {
+            return names.map((name, idx) => {
+                // Deterministic realistic statuses across 2566, 2567, 2568
+                let s66 = 'complete', s67 = 'complete', s68 = 'complete';
+                if (pattern === 'high') {
+                    if (idx % 5 === 4) s68 = 'in_progress';
+                } else if (pattern === 'medium') {
+                    if (idx % 3 === 1) s66 = 'in_progress';
+                    if (idx % 4 === 2) s67 = 'in_progress';
+                    if (idx % 3 === 2) s68 = 'missing';
+                } else if (pattern === 'low') {
+                    s66 = idx % 2 === 0 ? 'complete' : 'missing';
+                    s67 = idx % 2 === 0 ? 'in_progress' : 'missing';
+                    s68 = idx === 0 ? 'complete' : 'in_progress';
+                }
+                return {
+                    id: 'ev_' + Math.random().toString(36).substr(2, 9),
+                    name: name,
+                    years: {
+                        '2566': { status: s66, link: s66 === 'complete' ? MAIN_DRIVE_URL : '' },
+                        '2567': { status: s67, link: s67 === 'complete' ? MAIN_DRIVE_URL : '' },
+                        '2568': { status: s68, link: s68 === 'complete' ? MAIN_DRIVE_URL : '' }
+                    }
+                };
+            });
+        }
+
+        // Complete Real Structure of 3 Standards & 16 Indicators
+        function getDefaultData() {
+            return [
+                // ==================== มาตรฐานที่ 1 ====================
+                {
+                    id: '1.1', standard: 1,
+                    title: 'ผู้เรียนมีสมรรถนะตามหลักสูตรสถานศึกษา',
+                    scores: { '2566': 4.1, '2567': 4.3, '2568': 4.5 },
+                    evidences: makeEvidence([
+                        '1.1.1 ผลการอ่าน เขียน การสื่อสาร ไทย และอังกฤษ',
+                        '1.1.2 ผลการคิดคำนวณและทักษะกระบวนการคณิตศาสตร์',
+                        '1.1.3 ผลการประเมินความคิดฯ',
+                        '1.1.4 ผลสัมฤทธิ์ทางการเรียนตามหลักสูตรสถานศึกษา',
+                        '1.1.5 ผลการประเมินความสามารถในการใช้เทคโนโลยี',
+                        '1.1.6 ผลการทดสอบระดับชาติ (NT/RT/O-NET)',
+                        '1.1.7 ชิ้นงาน ผลงาน การนำเสนอผลงานของผู้เรียน',
+                        '1.1.8 รางวัลต่างๆ ของผู้เรียน',
+                        '1.1.9 โครงการ/กิจกรรมพัฒนาคุณภาพผู้เรียน',
+                        '1.1.10 อื่นๆ ที่เกี่ยวข้อง',
+                        '1.1.11 Best Practice'
+                    ], 'high')
+                },
+                {
+                    id: '1.2', standard: 1,
+                    title: 'ผู้เรียนมีคุณลักษณะที่พึงประสงค์ตามหลักสูตรสถานศึกษา',
+                    scores: { '2566': 4.3, '2567': 4.5, '2568': 4.7 },
+                    evidences: makeEvidence([
+                        '1.2.1 รายงานผลการประเมินคุณลักษณะอันพึงประสงค์',
+                        '1.2.2 แฟ้มสะสมผลงานผู้เรียน',
+                        '1.2.3 รายงานผลการประเมินสมรรถนะความสามารถในการใช้ทักษะชีวิต',
+                        '1.2.4 รายงานผลการประเมินพฤติกรรมผู้เรียน (SDQ)',
+                        '1.2.5 ชิ้นงาน ผลงาน การนำเสนอผลงานของผู้เรียน',
+                        '1.2.6 รางวัลต่างๆ ของผู้เรียน',
+                        '1.2.7 โครงการกิจกรรมที่เกี่ยวข้อง',
+                        '1.2.8 หลักฐานอื่นๆ ที่เกี่ยวข้อง',
+                        '1.2.9 Best Practice',
+                        '1.2.10 เอกสารระบบดูแลช่วยเหลือนักเรียน'
+                    ], 'full')
+                },
+                {
+                    id: '1.3', standard: 1,
+                    title: 'ผู้เรียนสามารถนำตนเองในการเรียนรู้',
+                    scores: { '2566': 3.8, '2567': 4.0, '2568': 4.2 },
+                    evidences: makeEvidence([
+                        'รายงานการเรียนรู้ด้วยตนเอง',
+                        'แฟ้มสะสมผลงาน',
+                        'โครงงานผู้เรียน',
+                        'Best Practice'
+                    ], 'medium')
+                },
+
+                // ==================== มาตรฐานที่ 2 ====================
+                {
+                    id: '2.1', standard: 2,
+                    title: 'วิสัยทัศน์ พันธกิจและค่านิยมของสถานศึกษา',
+                    scores: { '2566': 4.4, '2567': 4.6, '2568': 4.8 },
+                    evidences: makeEvidence([
+                        '2.1.1 แผนพัฒนาคุณภาพการศึกษา',
+                        '2.1.2 แผนปฏิบัติการ',
+                        '2.1.3 มาตรฐานการศึกษาและค่าเป้าหมาย',
+                        '2.1.4 คำสั่งที่เกี่ยวข้อง',
+                        '2.1.5 รายงานการประชุมคณะกรรมการสถานศึกษา',
+                        '2.1.6 รายงานการประชุมครูและผู้ปกครอง',
+                        '2.1.7 โครงการที่เกี่ยวข้อง',
+                        '2.1.9 ประกาศทิศทางการจัดการศึกษา'
+                    ], 'full')
+                },
+                {
+                    id: '2.2', standard: 2,
+                    title: 'นโยบาย ทิศทาง กลยุทธ์และแผนงานสอดคล้องกับวิสัยทัศน์และพันธกิจ',
+                    scores: { '2566': 4.2, '2567': 4.4, '2568': 4.6 },
+                    evidences: makeEvidence([
+                        '2.2.1 แผนพัฒนาคุณภาพการศึกษา',
+                        '2.2.2 แผนปฏิบัติการประจำปี',
+                        '2.2.3 รายงานการประชุมคณะกรรมการสถานศึกษา',
+                        '2.2.4 รายงานการประชุมของสถานศึกษาที่เกี่ยวข้อง'
+                    ], 'full')
+                },
+                {
+                    id: '2.3', standard: 2,
+                    title: 'ผู้บริหารสถานศึกษามีภาวะผู้นำทางวิชาการและบริหารจัดการด้วยหลักธรรมาภิบาล',
+                    scores: { '2566': 4.3, '2567': 4.5, '2568': 4.7 },
+                    evidences: makeEvidence([
+                        '2.3.1 แผนพัฒนาคุณภาพ',
+                        '2.3.2 แผนปฏิบัติการ',
+                        '2.3.3 ผลการประเมินความโปร่งใส',
+                        '2.3.4 ผลการประเมินความพึงพอใจของผู้เกี่ยวข้อง',
+                        '2.3.5 รายงานการประชุมคณะกรรมการสถานศึกษา',
+                        '2.3.6 รายงานการประชุมของสถานศึกษาที่เกี่ยวข้อง'
+                    ], 'high')
+                },
+                {
+                    id: '2.4', standard: 2,
+                    title: 'แผนงานและการดำเนินงานด้านการพัฒนาครูและบุคลากรทางการศึกษา',
+                    scores: { '2566': 4.0, '2567': 4.2, '2568': 4.4 },
+                    evidences: makeEvidence([
+                        '2.4.1 แผนพัฒนาคุณภาพ',
+                        '2.4.2 แผนปฏิบัติการ',
+                        '2.4.3 รายงานตนเองของครู',
+                        '2.4.5 รายงานการประชุมคณะกรรมการสถานศึกษา',
+                        '2.4.6 รายงานการประชุมของสถานศึกษา',
+                        '2.4.7 โครงการที่เกี่ยวข้อง',
+                        '2.4.8 เกียรติบัตรอบรมครู',
+                        '2.4.9 รายงานผลการอบรม'
+                    ], 'high')
+                },
+                {
+                    id: '2.5', standard: 2,
+                    title: 'กระบวนการนิเทศการปฏิบัติงานของครูและบุคลากรทางการศึกษาอย่างเป็นระบบ',
+                    scores: { '2566': 3.7, '2567': 3.9, '2568': 4.1 },
+                    evidences: makeEvidence([
+                        '2.5.1 แผนปฏิบัติการประจำปี',
+                        '2.5.3 รายงานการประชุมที่เกี่ยวข้อง',
+                        'เอกสารการนิเทศภายใน'
+                    ], 'medium')
+                },
+                {
+                    id: '2.6', standard: 2,
+                    title: 'การใช้สื่อ อุปกรณ์ระบบเทคโนโลยีเพื่อสนับสนุนการจัดการศึกษา',
+                    scores: { '2566': 3.5, '2567': 3.8, '2568': 4.0 },
+                    evidences: makeEvidence([
+                        '2.6.1 แผนปฏิบัติการประจำปี',
+                        'ทะเบียนสื่อและเทคโนโลยี',
+                        'รายงานการใช้สื่อ'
+                    ], 'low')
+                },
+                {
+                    id: '2.7', standard: 2,
+                    title: 'การจัดสภาพแวดล้อม อาคารสถานที่ ปลอดภัยและถูกสุขลักษณะ',
+                    scores: { '2566': 4.1, '2567': 4.3, '2568': 4.5 },
+                    evidences: makeEvidence([
+                        '2.7.2 แผนรักษาความปลอดภัยในสถานศึกษา',
+                        '2.7.3 รายงานการของบประมาณปรับปรุงอาคาร',
+                        '2.7.4 รายงานการซ่อมบำรุงพื้นที่',
+                        '2.7.6 โครงการที่เกี่ยวข้อง',
+                        '2.7.7 รายงานเกี่ยวกับความปลอดภัยสถานศึกษา',
+                        '2.7.8 Best Practice'
+                    ], 'high')
+                },
+                {
+                    id: '2.8', standard: 2,
+                    title: 'สวัสดิการ สวัสดิภาพ แนวทางการป้องกันโรค อุบัติภัย ภัยพิบัติ',
+                    scores: { '2566': 3.9, '2567': 4.1, '2568': 4.3 },
+                    evidences: makeEvidence([
+                        '2.8.1 แผนปฏิบัติการประจำปี',
+                        '2.8.7 โครงการ/กิจกรรม',
+                        'แผนเผชิญเหตุและป้องกันโรค'
+                    ], 'medium')
+                },
+                {
+                    id: '2.9', standard: 2,
+                    title: 'ระบบและกระบวนการช่วยเหลือผู้เรียน',
+                    scores: { '2566': 4.2, '2567': 4.4, '2568': 4.6 },
+                    evidences: makeEvidence([
+                        '2.9.1 แผนปฏิบัติการประจำปี',
+                        '2.9.2 รายงานระบบดูแลช่วยเหลือนักเรียน',
+                        'เอกสารเยี่ยมบ้านและทุนการศึกษา'
+                    ], 'full')
+                },
+                {
+                    id: '2.10', standard: 2,
+                    title: 'การเสริมสร้างเครือข่ายผู้ปกครอง องค์กร และชุมชน เพื่อความร่วมมือในการสนับสนุนการจัดการเรียนรู้และพัฒนาผู้เรียน',
+                    scores: { '2566': 4.0, '2567': 4.3, '2568': 4.5 },
+                    evidences: makeEvidence([
+                        '2.10.1 แผนปฏิบัติการประจำปี',
+                        '2.10.3 รายงานการประชุมที่เกี่ยวข้องของสถานศึกษา',
+                        'บันทึกความร่วมมือ MOU และกิจกรรมชุมชน'
+                    ], 'high')
+                },
+
+                // ==================== มาตรฐานที่ 3 ====================
+                {
+                    id: '3.1', standard: 3,
+                    title: 'การออกแบบหลักสูตรและแผนการจัดการเรียนรู้ที่เสริมสร้างสมรรถนะและคุณลักษณะที่พึงประสงค์',
+                    scores: { '2566': 4.1, '2567': 4.3, '2568': 4.6 },
+                    evidences: makeEvidence([
+                        '3.1.1 หลักสูตรสถานศึกษา',
+                        'แผนการจัดการเรียนรู้',
+                        '3.1.5 รายงานการประชุมต่างๆ ที่เกี่ยวข้อง'
+                    ], 'full')
+                },
+                {
+                    id: '3.2', standard: 3,
+                    title: 'การจัดกิจกรรมการเรียนรู้ที่เสริมสร้างสมรรถนะและคุณลักษณะที่พึงประสงค์',
+                    scores: { '2566': 4.0, '2567': 4.2, '2568': 4.4 },
+                    evidences: makeEvidence([
+                        '3.2.1 หลักสูตรสถานศึกษา',
+                        '3.2.3 รายงานผลการประเมินสมรรถนะและคุณลักษณะ',
+                        'บันทึกหลังสอนและนิเทศการสอน'
+                    ], 'medium')
+                },
+                {
+                    id: '3.3', standard: 3,
+                    title: 'ครูวัดและประเมินผลการเรียนรู้ของผู้เรียนอย่างเป็นระบบและต่อเนื่อง',
+                    scores: { '2566': 3.9, '2567': 4.1, '2568': 4.3 },
+                    evidences: makeEvidence([
+                        '3.3.4 ระบบสารสนเทศการวัดและประเมินผล',
+                        'เครื่องมือวัดและประเมินผล',
+                        'รายงานผลการประเมินผู้เรียน'
+                    ], 'high')
+                }
+            ];
+        }
+
+        // Global App State
+        let appData = [];
+        let currentView = 'overview'; // overview, std1, std2, std3, matrix
+        let activeIndicatorId = null;
+        let barChartMode = 'pct'; // 'pct' or 'score'
+        let charts = { groupedBar: null, trendLine: null, horizontalBar: null };
+
+        // ==================== INITIALIZATION ====================
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    appData = JSON.parse(saved);
+                } else {
+                    appData = getDefaultData();
+                    saveData();
+                }
+            } catch (e) {
+                console.error('Error loading localStorage:', e);
+                appData = getDefaultData();
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                console.error('Error saving localStorage:', e);
+            }
+        }
+
+        // ==================== CALCULATIONS ====================
+        function getIndicatorYearStats(ind, year) {
+            const total = ind.evidences.length;
+            if (total === 0) return { complete: 0, inProgress: 0, missing: 0, total: 0, pct: 0 };
+            let complete = 0, inProgress = 0, missing = 0;
+            ind.evidences.forEach(ev => {
+                const st = ev.years[year]?.status || 'missing';
+                if (st === 'complete') complete++;
+                else if (st === 'in_progress') inProgress++;
+                else missing++;
+            });
+            return { complete, inProgress, missing, total, pct: Math.round((complete / total) * 100) };
+        }
+
+        function getIndicatorOverallPct(ind) {
+            const totalSlots = ind.evidences.length * 3;
+            if (totalSlots === 0) return 0;
+            let completeSlots = 0;
+            ind.evidences.forEach(ev => {
+                YEARS.forEach(y => {
+                    if (ev.years[y]?.status === 'complete') completeSlots++;
+                });
+            });
+            return Math.round((completeSlots / totalSlots) * 100);
+        }
+
+        function getStandardYearPct(stdNum, year) {
+            const inds = appData.filter(i => i.standard === stdNum);
+            let total = 0, complete = 0;
+            inds.forEach(ind => {
+                ind.evidences.forEach(ev => {
+                    total++;
+                    if (ev.years[year]?.status === 'complete') complete++;
+                });
+            });
+            return total === 0 ? 0 : Math.round((complete / total) * 100);
+        }
+
+        function getStandardYearScore(stdNum, year) {
+            const inds = appData.filter(i => i.standard === stdNum);
+            if (inds.length === 0) return 0;
+            const sum = inds.reduce((acc, ind) => acc + (parseFloat(ind.scores[year]) || 0), 0);
+            return parseFloat((sum / inds.length).toFixed(2));
+        }
+
+        // ==================== NAVIGATION & VIEWS ====================
+        function switchView(viewName) {
+            currentView = viewName;
+            
+            // Update Sidebar Active State
+            document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+            const activeNav = document.getElementById('nav-' + viewName);
+            if (activeNav) activeNav.classList.add('active');
+
+            // Hide all sections
+            document.getElementById('view-overview').classList.add('hidden');
+            document.getElementById('view-standards').classList.add('hidden');
+            document.getElementById('view-matrix').classList.add('hidden');
+
+            // Filter bar visibility
+            const filterBar = document.getElementById('filter-bar');
+            if (viewName === 'overview') {
+                filterBar.classList.add('hidden');
+                document.getElementById('view-overview').classList.remove('hidden');
+                document.getElementById('page-title').textContent = 'ภาพรวมการประเมินคุณภาพภายนอก';
+                document.getElementById('page-subtitle').textContent = 'โรงเรียนบ้านบัวขุนจง (กรป.กลางอุปถัมภ์) • ระดับประถมศึกษา (3 ปีย้อนหลัง: 2566 - 2568)';
+                renderOverview();
+            } else if (viewName === 'matrix') {
+                filterBar.classList.remove('hidden');
+                document.getElementById('view-matrix').classList.remove('hidden');
+                document.getElementById('page-title').textContent = 'ตารางตรวจสอบเอกสาร 3 ปีย้อนหลัง';
+                document.getElementById('page-subtitle').textContent = 'มุมมองเปรียบเทียบครบทั้ง 16 ตัวชี้วัด (ปีการศึกษา 2566, 2567, 2568)';
+                renderMatrix();
+            } else if (viewName.startsWith('std')) {
+                const stdNum = parseInt(viewName.replace('std', ''));
+                filterBar.classList.remove('hidden');
+                document.getElementById('view-standards').classList.remove('hidden');
+                document.getElementById('page-title').textContent = STANDARDS_META[stdNum].title;
+                document.getElementById('page-subtitle').textContent = 'จัดการเอกสารหลักฐาน 3 ปีย้อนหลัง และคะแนนประเมินรายตัวชี้วัด';
+                renderStandardView(stdNum);
+            }
+
+            // Close mobile sidebar if open
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function handleFilterChange() {
+            if (currentView === 'matrix') renderMatrix();
+            else if (currentView.startsWith('std')) renderStandardView(parseInt(currentView.replace('std', '')));
+        }
+
+        function filterIndicators(list) {
+            const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('status-filter')?.value || 'all';
+
+            return list.filter(ind => {
+                const pct = getIndicatorOverallPct(ind);
+                if (statusFilter === 'complete' && pct < 100) return false;
+                if (statusFilter === 'incomplete' && pct === 100) return false;
+
+                if (q) {
+                    const matchId = ind.id.toLowerCase().includes(q);
+                    const matchTitle = ind.title.toLowerCase().includes(q);
+                    const matchEv = ind.evidences.some(ev => ev.name.toLowerCase().includes(q));
+                    return matchId || matchTitle || matchEv;
+                }
+                return true;
+            });
+        }
+
+        // ==================== RENDER: OVERVIEW & CHARTS ====================
+        function renderOverview() {
+            // Calculate KPIs
+            let totalSlots = 0, completeSlots = 0, readyIndicators = 0, sumScore68 = 0;
+            appData.forEach(ind => {
+                const pct = getIndicatorOverallPct(ind);
+                if (pct === 100) readyIndicators++;
+                sumScore68 += parseFloat(ind.scores['2568']) || 0;
+                ind.evidences.forEach(ev => {
+                    YEARS.forEach(y => {
+                        totalSlots++;
+                        if (ev.years[y]?.status === 'complete') completeSlots++;
+                    });
+                });
+            });
+
+            const overallPct = totalSlots === 0 ? 0 : Math.round((completeSlots / totalSlots) * 100);
+            const avgScore68 = (sumScore68 / appData.length).toFixed(2);
+
+            document.getElementById('kpi-completeness').textContent = overallPct + '%';
+            document.getElementById('kpi-ready-indicators').textContent = `${readyIndicators} / ${appData.length}`;
+            document.getElementById('kpi-avg-score').innerHTML = `${avgScore68} <span class="text-sm font-normal text-slate-400">/ 5.00</span>`;
+            document.getElementById('kpi-uploaded-docs').textContent = completeSlots.toLocaleString();
+            document.getElementById('kpi-total-docs').textContent = `จากทั้งหมด ${totalSlots.toLocaleString()} รายการ (3 ปี)`;
+
+            const scoreLevelEl = document.getElementById('kpi-score-level');
+            if (avgScore68 >= 4.5) scoreLevelEl.innerHTML = '<i class="fa-solid fa-star mr-1"></i>ระดับดีเยี่ยม (ยอดเยี่ยม)';
+            else if (avgScore68 >= 4.0) scoreLevelEl.innerHTML = '<i class="fa-solid fa-star mr-1"></i>ระดับดีเลิศ';
+            else if (avgScore68 >= 3.5) scoreLevelEl.innerHTML = '<i class="fa-solid fa-star-half-stroke mr-1"></i>ระดับดี';
+            else scoreLevelEl.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i>ระดับปานกลาง';
+
+            renderCharts();
+        }
+
+        function setBarChartMode(mode) {
+            barChartMode = mode;
+            const btnPct = document.getElementById('btn-mode-pct');
+            const btnScore = document.getElementById('btn-mode-score');
+            if (mode === 'pct') {
+                btnPct.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-navy-900 shadow-sm transition-all';
+                btnScore.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-navy-900 transition-all';
+            } else {
+                btnScore.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-navy-900 shadow-sm transition-all';
+                btnPct.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-navy-900 transition-all';
+            }
+            renderGroupedBarChart();
+        }
+
+        function renderCharts() {
+            Chart.defaults.font.family = "'Sarabun', sans-serif";
+            renderGroupedBarChart();
+            renderTrendLineChart();
+            renderHorizontalBarChart();
+        }
+
+        function renderGroupedBarChart() {
+            const ctx = document.getElementById('groupedBarChart').getContext('2d');
+            if (charts.groupedBar) charts.groupedBar.destroy();
+
+            const labels = ['มาตรฐานที่ 1\n(ผลลัพธ์การเรียนรู้)', 'มาตรฐานที่ 2\n(การบริหารจัดการ)', 'มาตรฐานที่ 3\n(การจัดการเรียนรู้)'];
+            const getDataForYear = (year) => [1, 2, 3].map(std => 
+                barChartMode === 'pct' ? getStandardYearPct(std, year) : getStandardYearScore(std, year)
+            );
+
+            charts.groupedBar = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['มาตรฐานที่ 1', 'มาตรฐานที่ 2', 'มาตรฐานที่ 3'],
+                    datasets: [
+                        { label: 'ปี 2566', data: getDataForYear('2566'), backgroundColor: '#94a3b8', borderRadius: 6, barPercentage: 0.75 },
+                        { label: 'ปี 2567', data: getDataForYear('2567'), backgroundColor: '#0284c7', borderRadius: 6, barPercentage: 0.75 },
+                        { label: 'ปี 2568', data: getDataForYear('2568'), backgroundColor: '#10b981', borderRadius: 6, barPercentage: 0.75 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}${barChartMode === 'pct' ? '%' : ' คะแนน'}`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: barChartMode === 'pct' ? 100 : 5,
+                            grid: { color: '#f1f5f9' },
+                            ticks: { callback: (v) => barChartMode === 'pct' ? v + '%' : v.toFixed(1) }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function renderTrendLineChart() {
+            const ctx = document.getElementById('trendLineChart').getContext('2d');
+            if (charts.trendLine) charts.trendLine.destroy();
+
+            charts.trendLine = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['ปีการศึกษา 2566', 'ปีการศึกษา 2567', 'ปีการศึกษา 2568'],
+                    datasets: [
+                        {
+                            label: 'มาตรฐานที่ 1',
+                            data: YEARS.map(y => getStandardYearPct(1, y)),
+                            borderColor: '#0284c7',
+                            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.35,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderWidth: 2.5,
+                            fill: false
+                        },
+                        {
+                            label: 'มาตรฐานที่ 2',
+                            data: YEARS.map(y => getStandardYearPct(2, y)),
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.35,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderWidth: 2.5,
+                            fill: false
+                        },
+                        {
+                            label: 'มาตรฐานที่ 3',
+                            data: YEARS.map(y => getStandardYearPct(3, y)),
+                            borderColor: '#6366f1',
+                            backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.35,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderWidth: 2.5,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+                        tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}%` } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: '#f1f5f9' },
+                            ticks: { callback: (v) => v + '%' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function renderHorizontalBarChart() {
+            const ctx = document.getElementById('horizontalBarChart').getContext('2d');
+            if (charts.horizontalBar) charts.horizontalBar.destroy();
+
+            const labels = appData.map(ind => `${ind.id} ${ind.title.length > 36 ? ind.title.substring(0, 36) + '...' : ind.title}`);
+            const values = appData.map(ind => getIndicatorOverallPct(ind));
+            const bgColors = values.map(v => v >= 80 ? '#10b981' : (v >= 50 ? '#fbbf24' : '#f43f5e'));
+
+            charts.horizontalBar = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'ความพร้อมเอกสารรวม 3 ปี (%)',
+                        data: values,
+                        backgroundColor: bgColors,
+                        borderRadius: 6,
+                        barThickness: 18
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const idx = elements[0].index;
+                            openIndicatorModal(appData[idx].id);
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => {
+                                    const ind = appData[items[0].dataIndex];
+                                    return `ตัวชี้วัดที่ ${ind.id}: ${ind.title}`;
+                                },
+                                label: (ctx) => `ความครบถ้วนรวม 3 ปี: ${ctx.raw}% (คลิกเพื่อจัดการเอกสาร)`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, max: 100, grid: { color: '#f1f5f9' }, ticks: { callback: (v) => v + '%' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        // ==================== RENDER: STANDARDS VIEW ====================
+        function renderStandardView(stdNum) {
+            const meta = STANDARDS_META[stdNum];
+            const allStdInds = appData.filter(i => i.standard === stdNum);
+            const filteredInds = filterIndicators(allStdInds);
+
+            // Banner Stats
+            document.getElementById('std-badge').textContent = `${meta.short} (${allStdInds.length} ตัวชี้วัด)`;
+            document.getElementById('std-title').textContent = meta.title.replace(meta.short + ' ', '');
+            
+            const avgPct = Math.round(allStdInds.reduce((acc, i) => acc + getIndicatorOverallPct(i), 0) / allStdInds.length);
+            const avgScore = getStandardYearScore(stdNum, '2568').toFixed(2);
+            document.getElementById('std-stat-pct').textContent = avgPct + '%';
+            document.getElementById('std-stat-score').textContent = avgScore;
+
+            const grid = document.getElementById('indicators-grid');
+            if (filteredInds.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500">
+                    <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                    <p class="font-medium">ไม่พบตัวชี้วัดที่ตรงกับเงื่อนไขการค้นหา</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filteredInds.map(ind => {
+                const overallPct = getIndicatorOverallPct(ind);
+                const badgeColor = overallPct >= 80 ? 'bg-emerald-100 text-emerald-700' : (overallPct >= 50 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
+                const barColor = overallPct >= 80 ? 'bg-emerald-500' : (overallPct >= 50 ? 'bg-amber-400' : 'bg-rose-500');
+
+                const yearBars = YEARS.map(y => {
+                    const st = getIndicatorYearStats(ind, y);
+                    const yColor = st.pct === 100 ? 'text-emerald-600 bg-emerald-50 border-emerald-200' : (st.pct >= 50 ? 'text-amber-600 bg-amber-50 border-amber-200' : 'text-rose-600 bg-rose-50 border-rose-200');
+                    return `
+                        <div class="flex flex-col items-center p-2 rounded-xl border ${yColor}">
+                            <span class="text-[11px] font-semibold opacity-80">ปี ${y}</span>
+                            <span class="text-sm font-bold font-heading">${st.pct}%</span>
+                            <span class="text-[10px]">${st.complete}/${st.total} รายการ</span>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div onclick="openIndicatorModal('${ind.id}')" class="group bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-sky-300 transition-all cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold font-heading">ตัวชี้วัดที่ ${ind.id}</span>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">รวม 3 ปี: ${overallPct}%</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-navy-900 group-hover:text-sky-700 transition-colors leading-snug mb-3 font-heading">${ind.title}</h4>
+                            
+                            <!-- Overall Progress Bar -->
+                            <div class="w-full bg-slate-100 rounded-full h-2 mb-4 overflow-hidden">
+                                <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${overallPct}%"></div>
+                            </div>
+
+                            <!-- 3-Year Breakdown -->
+                            <div class="grid grid-cols-3 gap-2 mb-4">
+                                ${yearBars}
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500"><i class="fa-solid fa-star text-amber-400 mr-1"></i>คะแนนปี 68: <strong class="text-navy-900">${parseFloat(ind.scores['2568']).toFixed(1)}</strong></span>
+                            <span class="text-sky-600 font-semibold group-hover:translate-x-1 transition-transform">จัดการเอกสาร <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== RENDER: MATRIX VIEW ====================
+        function renderMatrix() {
+            const tbody = document.getElementById('matrix-tbody');
+            const filtered = filterIndicators(appData);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-500">ไม่พบข้อมูลที่ตรงกับการค้นหา</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(ind => {
+                const overall = getIndicatorOverallPct(ind);
+                const renderYearCell = (y) => {
+                    const st = getIndicatorYearStats(ind, y);
+                    const pill = st.pct === 100 
+                        ? 'bg-emerald-100 text-emerald-700' 
+                        : (st.pct >= 50 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
+                    return `
+                        <td class="py-3 px-3 text-center">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${pill}">${st.pct}%</span>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${st.complete}/${st.total} • (${parseFloat(ind.scores[y]).toFixed(1)})</div>
+                        </td>
+                    `;
+                };
+
+                const overallPill = overall >= 80 ? 'text-emerald-600' : (overall >= 50 ? 'text-amber-600' : 'text-rose-600');
+
+                return `
+                    <tr onclick="openIndicatorModal('${ind.id}')" class="hover:bg-sky-50/60 transition-colors cursor-pointer">
+                        <td class="py-3.5 px-4 font-bold text-navy-900 font-heading">${ind.id}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-medium text-slate-800">${ind.title}</div>
+                            <div class="text-[11px] text-slate-400">${STANDARDS_META[ind.standard].short} • ${ind.evidences.length} เอกสารย่อย</div>
+                        </td>
+                        ${renderYearCell('2566')}
+                        ${renderYearCell('2567')}
+                        ${renderYearCell('2568')}
+                        <td class="py-3.5 px-3 text-center font-bold ${overallPill} font-heading">${overall}%</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-600 hover:text-white text-xs font-semibold transition-colors">
+                                แก้ไข
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== MODAL: INDICATOR DETAIL ====================
+        function openIndicatorModal(indId) {
+            activeIndicatorId = indId;
+            const ind = appData.find(i => i.id === indId);
+            if (!ind) return;
+
+            document.getElementById('modal-ind-code').textContent = `ตัวชี้วัดที่ ${ind.id}`;
+            document.getElementById('modal-std-name').textContent = STANDARDS_META[ind.standard].title;
+            document.getElementById('modal-ind-title').textContent = ind.title;
+
+            document.getElementById('score-2566').value = ind.scores['2566'];
+            document.getElementById('score-2567').value = ind.scores['2567'];
+            document.getElementById('score-2568').value = ind.scores['2568'];
+
+            renderModalEvidenceTable(ind);
+            document.getElementById('indicator-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeIndicatorModal() {
+            document.getElementById('indicator-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            activeIndicatorId = null;
+            // Refresh current view so all numbers & charts are in sync
+            refreshCurrentView();
+        }
+
+        function renderModalEvidenceTable(ind) {
+            const overallPct = getIndicatorOverallPct(ind);
+            document.getElementById('modal-doc-summary').textContent = `ความครบถ้วนรวม 3 ปี: ${overallPct}% (${ind.evidences.length} รายการย่อย)`;
+
+            const tbody = document.getElementById('modal-evidence-tbody');
+            tbody.innerHTML = ind.evidences.map((ev, evIdx) => {
+                const yearCells = YEARS.map(y => {
+                    const data = ev.years[y] || { status: 'missing', link: '' };
+                    const selectColor = data.status === 'complete' 
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-800' 
+                        : (data.status === 'in_progress' ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-rose-50 border-rose-300 text-rose-800');
+
+                    return `
+                        <td class="p-2.5 border-l border-slate-200 align-top ${y === '2568' ? 'bg-sky-50/30' : ''}">
+                            <select onchange="updateEvidenceStatus(${evIdx}, '${y}', this.value)" 
+                                    class="w-full text-xs font-semibold rounded-lg border px-2 py-1.5 mb-2 focus:outline-none focus:ring-2 focus:ring-sky-500 ${selectColor}">
+                                <option value="complete" ${data.status === 'complete' ? 'selected' : ''}>✅ ครบถ้วน</option>
+                                <option value="in_progress" ${data.status === 'in_progress' ? 'selected' : ''}>⏳ กำลังดำเนินการ</option>
+                                <option value="missing" ${data.status === 'missing' ? 'selected' : ''}>❌ ยังไม่มี</option>
+                            </select>
+                            <div class="flex items-center gap-1">
+                                <input type="url" value="${data.link || ''}" placeholder="วางลิงก์ Drive..." 
+                                       onchange="updateEvidenceLink(${evIdx}, '${y}', this.value)"
+                                       class="w-full text-[11px] bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-sky-500">
+                                ${data.link ? `<a href="${data.link}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-600 hover:text-white transition-colors shrink-0" title="เปิดลิงก์เอกสาร"><i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i></a>` : ''}
+                            </div>
+                        </td>
+                    `;
+                }).join('');
+
+                return `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="p-3 font-medium text-slate-800 align-top">
+                            <div class="flex items-start justify-between gap-2">
+                                <span>${ev.name}</span>
+                            </div>
+                        </td>
+                        ${yearCells}
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateIndicatorScore(year, val) {
+            const ind = appData.find(i => i.id === activeIndicatorId);
+            if (!ind) return;
+            let num = parseFloat(val);
+            if (isNaN(num)) num = 1.0;
+            if (num < 1) num = 1.0;
+            if (num > 5) num = 5.0;
+            ind.scores[year] = num;
+            document.getElementById('score-' + year).value = num;
+            saveData();
+            showToast(`บันทึกคะแนนปี ${year} เป็น ${num.toFixed(1)} แล้ว`);
+        }
+
+        function updateEvidenceStatus(evIdx, year, status) {
+            const ind = appData.find(i => i.id === activeIndicatorId);
+            if (!ind) return;
+            ind.evidences[evIdx].years[year].status = status;
+            saveData();
+            renderModalEvidenceTable(ind);
+            showToast(`อัปเดตสถานะเอกสารปี ${year} เรียบร้อย`);
+        }
+
+        function updateEvidenceLink(evIdx, year, link) {
+            const ind = appData.find(i => i.id === activeIndicatorId);
+            if (!ind) return;
+            ind.evidences[evIdx].years[year].link = link.trim();
+            saveData();
+            renderModalEvidenceTable(ind);
+            showToast(`บันทึกลิงก์เอกสารปี ${year} แล้ว`);
+        }
+
+        function addNewEvidence() {
+            const input = document.getElementById('new-evidence-name');
+            const name = input.value.trim();
+            if (!name) {
+                showToast('กรุณาระบุชื่อรายการเอกสารย่อย', 'error');
+                return;
+            }
+            const ind = appData.find(i => i.id === activeIndicatorId);
+            if (!ind) return;
+
+            ind.evidences.push({
+                id: 'ev_' + Date.now(),
+                name: name,
+                years: {
+                    '2566': { status: 'missing', link: '' },
+                    '2567': { status: 'missing', link: '' },
+                    '2568': { status: 'missing', link: '' }
+                }
+            });
+            input.value = '';
+            saveData();
+            renderModalEvidenceTable(ind);
+            showToast('เพิ่มรายการเอกสารย่อยใหม่เรียบร้อยแล้ว');
+        }
+
+        function refreshCurrentView() {
+            if (currentView === 'overview') renderOverview();
+            else if (currentView === 'matrix') renderMatrix();
+            else if (currentView.startsWith('std')) renderStandardView(parseInt(currentView.replace('std', '')));
+        }
+
+        // ==================== EXPORT CSV (UTF-8 BOM) ====================
+        function exportCSV() {
+            const headers = [
+                'มาตรฐาน', 'รหัสตัวชี้วัด', 'ชื่อตัวชี้วัด',
+                'เอกสารครบปี 2566 (%)', 'คะแนนปี 2566',
+                'เอกสารครบปี 2567 (%)', 'คะแนนปี 2567',
+                'เอกสารครบปี 2568 (%)', 'คะแนนปี 2568',
+                'ความครบถ้วนรวม 3 ปี (%)'
+            ];
+
+            const rows = appData.map(ind => {
+                const s66 = getIndicatorYearStats(ind, '2566').pct;
+                const s67 = getIndicatorYearStats(ind, '2567').pct;
+                const s68 = getIndicatorYearStats(ind, '2568').pct;
+                const overall = getIndicatorOverallPct(ind);
+                return [
+                    `"${STANDARDS_META[ind.standard].title}"`,
+                    `"${ind.id}"`,
+                    `"${ind.title.replace(/"/g, '""')}"`,
+                    s66, ind.scores['2566'],
+                    s67, ind.scores['2567'],
+                    s68, ind.scores['2568'],
+                    overall
+                ].join(',');
+            });
+
+            const csvContent = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `รายงานสรุป_สมศ_รอบ5_รร_บ้านบัวขุนจง_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว');
+        }
+
+        // ==================== RESET DATA MODAL ====================
+        function openConfirmReset() {
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+        function closeConfirmReset() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+        function confirmResetData() {
+            localStorage.removeItem(STORAGE_KEY);
+            appData = getDefaultData();
+            saveData();
+            closeConfirmReset();
+            refreshCurrentView();
+            showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นเรียบร้อยแล้ว');
+        }
+
+        // ==================== TOAST NOTIFICATION ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-600' : 'bg-navy-900';
+            const icon = type === 'error' ? 'fa-circle-exclamation text-rose-200' : 'fa-circle-check text-emerald-400';
+            
+            toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // ==================== BOOTSTRAP ====================
+        window.onload = function() {
+            loadData();
+            switchView('overview');
+        };
+    </script>
+</body>
+</html>
